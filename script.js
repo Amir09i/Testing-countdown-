@@ -1,37 +1,26 @@
-// Estimated testing start: December 7, 2026 at 8:00 PM (UTC+3).
-// Update this date if the testing schedule changes.
-const testingStart = new Date("2026-12-07T20:00:00+03:00").getTime();
-
-const units = {
-  days: document.getElementById("days"),
-  hours: document.getElementById("hours"),
-  minutes: document.getElementById("minutes"),
-  seconds: document.getElementById("seconds")
-};
-const statusText = document.getElementById("status");
-
-function pad(value) {
-  return String(value).padStart(2, "0");
-}
+// No official start time has been announced.
+// Until then, the countdown targets 00:00 on January 16, 2027 in each visitor's local time.
+const testingStart = new Date(2027, 0, 16, 0, 0, 0).getTime();
+const ids = ["days", "hours", "minutes", "seconds"];
 
 function updateCountdown() {
   const remaining = testingStart - Date.now();
-
   if (remaining <= 0) {
-    Object.values(units).forEach(element => element.textContent = "00");
-    statusText.textContent = "TESTING START TIME";
+    ids.forEach(id => document.getElementById(id).textContent = "00");
+    document.getElementById("note").textContent =
+      "The scheduled testing date has arrived. Check official Harekat 2 channels for updates.";
     return;
   }
 
-  const time = {
-    days: Math.floor(remaining / 86400000),
-    hours: Math.floor((remaining % 86400000) / 3600000),
-    minutes: Math.floor((remaining % 3600000) / 60000),
-    seconds: Math.floor((remaining % 60000) / 1000)
-  };
+  const values = [
+    Math.floor(remaining / 86400000),
+    Math.floor((remaining % 86400000) / 3600000),
+    Math.floor((remaining % 3600000) / 60000),
+    Math.floor((remaining % 60000) / 1000)
+  ];
 
-  Object.keys(units).forEach(unit => {
-    units[unit].textContent = pad(time[unit]);
+  ids.forEach((id, index) => {
+    document.getElementById(id).textContent = String(values[index]).padStart(2, "0");
   });
 }
 
